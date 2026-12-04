@@ -66,6 +66,12 @@ And run with
 java -jar <output_jar>
 ```
 
+To open a geometry file directly on startup, pass it as an argument:
+```
+java -jar <output_jar> path/to/geometry.csv
+mvn javafx:run -Djavafx.args="path/to/geometry.csv"
+```
+
 ### Usage
 
 For information on how to use FABulator, see [How To Use](docs/user/howToUse.md)

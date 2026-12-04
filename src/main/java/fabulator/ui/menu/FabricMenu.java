@@ -1,5 +1,6 @@
 package fabulator.ui.menu;
 
+import fabulator.FABulator;
 import fabulator.logging.LogManager;
 import fabulator.logging.Logger;
 import fabulator.lookup.BitstreamConfiguration;
@@ -65,6 +66,12 @@ public class FabricMenu extends SplitPane implements ReferenceHolder {
     }
 
     private void maybeOpenLastFabric() {
+        List<String> args = FABulator.getApplication().getParameters().getUnnamed();
+        if (!args.isEmpty()) {
+            FileUtils.openFabricAsync(new File(args.get(0)));
+            return;
+        }
+
         Config config = Config.getInstance();
         boolean suggestAutoOpen = config.getSuggestAutoOpen().get();
         String lastFile = Config.getInstance().getOpenedFabricFileName().get();
